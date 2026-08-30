@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Intervia — set up your mock interview. Choose a topic and difficulty.">
+  <title>Set Up Interview — Intervia</title>
+
+  <link rel="icon" type="image/png" href="intervia-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+
+<body>
+
+  <section id="formScreen" class="screen active">
+
+    <div class="landing-bg">
+      <div class="grid-overlay"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="logo-with-back">
+        <a class="back-btn" href="index.html" aria-label="Back to home">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <div class="logo">
+          <img src="intervia-logo.png" alt="Intervia" class="topbar-logo">
+          <span class="logo-text">Intervia</span>
+        </div>
+      </div>
+
+      <button class="theme-btn" type="button" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </header>
+
+    <main class="landing-main">
+
+      <div class="hero">
+        <div class="hero-badge">AI MOCK INTERVIEW</div>
+        <h1 class="hero-title">
+          Set up your
+          <span class="accent">interview.</span>
+        </h1>
+        <p class="hero-sub centered">
+          Choose your topic and difficulty. Intervia will conduct a
+          <strong>5- or 6-question</strong> mock interview.
+        </p>
+      </div>
+
+      <form class="setup-card" id="setupForm">
+
+        <div class="input-group">
+          <label for="userName">Your Name</label>
+          <input type="text" id="userName" name="userName" placeholder="Enter your name" autocomplete="name" required>
+        </div>
+
+        <div class="input-group">
+          <label for="apiKey">API Key</label>
+          <input type="password" id="apiKey" name="apiKey" placeholder="Enter your API key" autocomplete="off"
+            aria-describedby="apiKeyHint">
+          <div class="api-key-hint" id="apiKeyHint">
+            Your API key is used only for this interview session.
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Select Topic</label>
+
+          <div class="topic-grid">
+            <button type="button" class="topic-btn active" data-topic="Java" aria-pressed="true">
+              <span class="topic-icon"><i class="fa-brands fa-java"></i></span>
+              <span class="topic-name">Java</span>
+              <span class="topic-desc">Core Java</span>
+            </button>
+
+            <button type="button" class="topic-btn" data-topic="DSA" aria-pressed="false">
+              <span class="topic-icon"><i class="fa-solid fa-code"></i></span>
+              <span class="topic-name">DSA</span>
+              <span class="topic-desc">Algorithms</span>
+            </button>
+
+            <button type="button" class="topic-btn" data-topic="DBMS" aria-pressed="false">
+              <span class="topic-icon"><i class="fa-solid fa-database"></i></span>
+              <span class="topic-name">DBMS</span>
+              <span class="topic-desc">Databases</span>
+            </button>
+
+            <button type="button" class="topic-btn" data-topic="CN" aria-pressed="false">
+              <span class="topic-icon"><i class="fa-solid fa-network-wired"></i></span>
+              <span class="topic-name">CN</span>
+              <span class="topic-desc">Networking</span>
+            </button>
+
+            <button type="button" class="topic-btn" data-topic="OOP" aria-pressed="false">
+              <span class="topic-icon"><i class="fa-solid fa-cubes"></i></span>
+              <span class="topic-name">OOP</span>
+              <span class="topic-desc">Concepts</span>
+            </button>
+
+            <button type="button" class="topic-btn" data-topic="Operating Systems" aria-pressed="false">
+              <span class="topic-icon"><i class="fa-solid fa-microchip"></i></span>
+              <span class="topic-name">OS</span>
+              <span class="topic-desc">Operating Systems</span>
+            </button>
+
+            <button type="button" class="topic-btn" data-topic="HR Round" aria-pressed="false">
+              <span class="topic-icon"><i class="fa-solid fa-user-tie"></i></span>
+              <span class="topic-name">HR Round</span>
+              <span class="topic-desc">Behavioral</span>
+            </button>
+
+            <button type="button" class="topic-btn" data-topic="Aptitude" aria-pressed="false">
+              <span class="topic-icon"><i class="fa-solid fa-calculator"></i></span>
+              <span class="topic-name">Aptitude</span>
+              <span class="topic-desc">Quant &amp; Reasoning</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Difficulty</label>
+
+          <div class="difficulty-row">
+            <button type="button" class="diff-btn" data-difficulty="Easy" aria-pressed="false">Easy</button>
+            <button type="button" class="diff-btn active" data-difficulty="Medium" aria-pressed="true">Medium</button>
+            <button type="button" class="diff-btn" data-difficulty="Hard" aria-pressed="false">Hard</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Interview Length</label>
+          <div class="difficulty-row">
+            <button type="button" class="count-btn active" data-question-count="5" aria-pressed="true">5 Questions</button>
+            <button type="button" class="count-btn" data-question-count="6" aria-pressed="false">6 Questions</button>
+          </div>
+        </div>
+
+        <button type="submit" class="start-btn" id="startInterviewBtn">
+          Start 5-Question Interview
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div class="disclaimer">
+          5 or 6 questions • Instant feedback • No sign-up required
+        </div>
+
+      </form>
+
+    </main>
+
+  </section>
+
+  <script src="base.js"></script>
+  <script src="form.js"></script>
+</body>
+
+</html>

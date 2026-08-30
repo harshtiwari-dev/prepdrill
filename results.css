@@ -1,0 +1,205 @@
+/* ═══════════════════════════════════════════════
+   RESULTS
+═══════════════════════════════════════════════ */
+
+.results-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px 80px;
+  gap: 40px;
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.results-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.score-ring {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 10;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.score-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0;
+}
+
+.score-num {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.3s forwards;
+}
+
+.score-out {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.results-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.results-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.fb-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  border-left: 4px solid var(--accent);
+  animation: fadeUp 0.4s ease backwards;
+}
+
+.fb-card:nth-child(1) { animation-delay: 0.05s; }
+.fb-card:nth-child(2) { animation-delay: 0.15s; }
+.fb-card:nth-child(3) { animation-delay: 0.25s; }
+
+.fb-card.good { border-left-color: var(--success); }
+.fb-card.avg { border-left-color: var(--warning); }
+.fb-card.poor { border-left-color: var(--danger); }
+
+.fb-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.fb-qnum {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.fb-score-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.fb-card.good .fb-score-badge { background: var(--success-bg); color: var(--success); }
+.fb-card.avg .fb-score-badge { background: var(--warning-bg); color: var(--warning); }
+.fb-card.poor .fb-score-badge { background: var(--danger-bg); color: var(--danger); }
+
+.fb-question {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.fb-your-answer {
+  font-size: 15px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  line-height: 1.6;
+}
+
+.fb-feedback-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.fb-card .fb-model-answer-block {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.fb-card .fb-model-answer-label {
+  font-size: 12px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fb-card .fb-model-answer-text {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 6px;
+  color: var(--text);
+}
+
+.results-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.results-actions .start-btn,
+.results-actions .outline-btn {
+  flex: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE — RESULTS
+═══════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+  .results-main { padding: 36px 16px 60px; }
+  .results-actions { flex-direction: column; max-width: 100%; }
+}
