@@ -2,83 +2,58 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Intervia — mock interview in progress.">
-    <title>Interview — Intervia</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PrepDrill interview practice in progress.">
+  <meta name="theme-color" content="#f2f0eb">
+  <title>Interview practice — PrepDrill</title>
+  <link rel="icon" type="image/svg+xml" href="assets/prepdrill-mark.svg">
 
-    <link rel="icon" type="image/png" href="intervia-logo.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="chat.css">
 </head>
 
-<body>
+<body class="prepdrill-chat">
+  <section id="chatScreen" class="screen active">
+    <header class="chat-topbar">
+      <div class="chat-info">
+        <button class="exit-btn" id="chatBackBtn" type="button">Exit interview</button>
+        <div class="chat-meta">
+          <span class="chat-name"><img class="brand-symbol" src="assets/prepdrill-mark.svg" alt="">PrepDrill</span>
+          <span class="chat-topic" id="chatTopic">Preparing your session</span>
+        </div>
+      </div>
 
-    <section id="chatScreen" class="screen active">
+      <div class="progress-wrap" aria-label="Interview progress">
+        <span class="progress-text" id="progressText" aria-live="polite">Preparing interview…</span>
+        <div class="progress-segments" id="progressSegments" aria-hidden="true"></div>
+      </div>
 
-        <header class="chat-topbar">
+      <button class="theme-btn" type="button" aria-label="Switch theme"></button>
+    </header>
 
-            <div class="chat-info">
-                <button class="back-btn" id="chatBackBtn" type="button" aria-label="Exit interview">
-                    <i class="fa-solid fa-arrow-left"></i>
-                </button>
+    <main class="chat-body" id="chatBody" role="log" aria-label="Interview conversation" aria-relevant="additions text" aria-atomic="false">
+      <p class="chat-empty-state" role="status">Setting up your interview…</p>
+    </main>
 
-                <img src="intervia-logo.png" alt="Intervia" class="chat-logo">
+    <footer class="chat-footer">
+      <form class="composer" id="answerForm" novalidate>
+        <label class="visually-hidden" for="userInput">Your answer</label>
+        <div class="input-row">
+          <textarea id="userInput" rows="1" maxlength="1000" placeholder="Write your answer…" aria-describedby="answerHint inputError charCount"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit">Send answer</button>
+        </div>
+        <div class="composer-meta">
+          <p class="answer-hint" id="answerHint">Enter to send · Shift + Enter for a new line</p>
+          <span class="input-error" id="inputError" role="alert" hidden></span>
+          <span class="char-count" id="charCount" aria-live="off">0 / 1000</span>
+        </div>
+      </form>
+    </footer>
+  </section>
 
-                <div class="chat-meta">
-                    <div class="chat-name">Intervia AI</div>
-                    <div class="chat-topic" id="chatTopic">Technical Interview</div>
-                </div>
-            </div>
-
-            <div class="chat-controls">
-                <div class="progress-wrap">
-                    <span id="progressText">Preparing interview...</span>
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill"></div>
-                    </div>
-                </div>
-
-                <button class="theme-btn" type="button" aria-label="Toggle theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
-
-        </header>
-
-        <main class="chat-body" id="chatBody" aria-live="polite" aria-atomic="false">
-            <div class="chat-empty-state">
-                Setting up your interview...
-            </div>
-        </main>
-
-        <footer class="chat-footer">
-
-            <div class="input-row">
-                <textarea id="userInput" rows="1" maxlength="1000" placeholder="Type your answer..."></textarea>
-
-                <button class="send-btn" id="sendBtn" type="button" aria-label="Send answer">
-                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <div class="char-count" id="charCount">0 / 1000</div>
-
-        </footer>
-
-    </section>
-
-    <script src="base.js"></script>
-    <script src="chat.js"></script>
+  <script src="base.js"></script>
+  <script src="chat.js"></script>
 </body>
 
 </html>

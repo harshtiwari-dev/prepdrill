@@ -1,264 +1,115 @@
-/* ═══════════════════════════════════════════════
-   RESET & ROOT VARIABLES
-═══════════════════════════════════════════════ */
+@font-face {
+  font-family: "Onest";
+  src: url("assets/fonts/onest-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@font-face {
+  font-family: "Onest";
+  src: url("assets/fonts/onest-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/ibm-plex-mono-700-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
 }
 
 :root {
-  --bg: #080c15;
-  --surface: #101522;
-  --surface2: #151b2a;
-  --border: #252e45;
-  --text: #e8edf7;
-  --text-muted: #8190aa;
-  --accent: #818cf8;
-  --accent-light: #1d2142;
-  --accent-dark: #6366f1;
-  --success: #4ade80;
-  --success-bg: #062817;
-  --warning: #fbbf24;
-  --warning-bg: #211800;
-  --danger: #f87171;
-  --danger-bg: #210909;
-  --ai-bubble: #1b2338;
-  --user-bubble: #4f46e5;
-  --user-text: #ffffff;
-  --shadow: 0 4px 32px rgba(99, 102, 241, 0.16);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --radius: 14px;
-  --radius-sm: 8px;
-  --font: 'Inter', sans-serif;
-  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --glass-border: rgba(129, 140, 248, 0.25);
-  --glass-bg: rgba(16, 21, 34, 0.62);
+  color-scheme: light;
+  --page: #F2F0EB;
+  --surface: #FCFBF8;
+  --surface-subtle: #E9E6DF;
+  --ink: #252622;
+  --ink-muted: #666760;
+  --rule: #C9C6BE;
+  --rule-strong: #8C8A82;
+  --action: #252622;
+  --action-on: #F8F7F3;
+  --selected: #DEDAD1;
+  --accent: #657365;
+  --accent-soft: #E2E7DF;
+  --success: #356347;
+  --success-soft: #E5EEE7;
+  --warning: #805B20;
+  --warning-soft: #F3EBDD;
+  --danger: #A13D35;
+  --danger-soft: #F5E7E3;
+  --focus: #176E9B;
+  --font: "Onest", "Segoe UI", sans-serif;
+  --font-heading: "Onest", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
 }
 
-html:not(.dark) {
-  --bg: #f0f4ff;
-  --surface: #ffffff;
-  --surface2: #f7f9ff;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --accent: #6366f1;
-  --accent-light: #eef2ff;
-  --accent-dark: #4f46e5;
-  --success: #22c55e;
-  --success-bg: #f0fdf4;
-  --warning: #f59e0b;
-  --warning-bg: #fffbeb;
-  --danger: #ef4444;
-  --danger-bg: #fef2f2;
-  --ai-bubble: #f1f5f9;
-  --user-bubble: #6366f1;
-  --glass-border: rgba(99, 102, 241, 0.18);
-  --glass-bg: rgba(255, 255, 255, 0.65);
+html.dark {
+  color-scheme: dark;
+  --page: #181916;
+  --surface: #22231F;
+  --surface-subtle: #2A2B26;
+  --ink: #F1EFE9;
+  --ink-muted: #B6B4AC;
+  --rule: #45463F;
+  --rule-strong: #74756D;
+  --action: #F1EFE9;
+  --action-on: #22231F;
+  --selected: #41423B;
+  --accent: #B0BDA9;
+  --accent-soft: #30382F;
+  --success: #9BC7A7;
+  --success-soft: #28382D;
+  --warning: #E6C47B;
+  --warning-soft: #3A3325;
+  --danger: #E18C80;
+  --danger-soft: #3E2B28;
+  --focus: #83C9EB;
 }
 
-/* ═══════════════════════════════════════════════
-   GLOBAL
-═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-}
+html { background: var(--page); }
 
 body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
   font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  transition: background 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-button, input, textarea {
-  font-family: var(--font);
+button, input, textarea, select { font: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
-button {
-  -webkit-tap-highlight-color: transparent;
+.brand-symbol {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.screen {
-  display: none;
-  min-height: 100vh;
-  flex-direction: column;
-}
-
-.screen.active {
-  display: flex;
-}
-
-/* ═══════════════════════════════════════════════
-   LOGOS
-═══════════════════════════════════════════════ */
-
-.nav-logo { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
-.topbar-logo { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
-.chat-logo { width: 38px; height: 38px; object-fit: contain; flex-shrink: 0; }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo-text {
-  font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: var(--text);
-}
-
-/* ═══════════════════════════════════════════════
-   BUTTONS (shared)
-═══════════════════════════════════════════════ */
-
-.theme-btn {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text);
-  transition: transform 0.2s, border-color 0.2s, background 0.2s;
-}
-
-.theme-btn:hover {
-  transform: scale(1.08);
-  border-color: var(--accent);
-}
-
-.back-btn {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 9px 11px;
-  cursor: pointer;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  text-decoration: none;
-}
-
-.back-btn:hover {
-  background: var(--accent-light);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.start-btn {
-  width: 100%;
-  padding: 15px;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: var(--font);
-  transition: all 0.2s;
-  letter-spacing: 0.2px;
-  text-decoration: none;
-  box-sizing: border-box;
-}
-
-.start-btn:hover {
-  background: var(--accent-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-}
-
-.start-btn:active { transform: translateY(0); }
-
-.start-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.outline-btn {
-  flex: 1;
-  padding: 15px;
-  background: transparent;
-  color: var(--accent);
-  border: 1.5px solid var(--accent);
-  border-radius: var(--radius-sm);
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: var(--font);
-  transition: all 0.2s;
-}
-
-.outline-btn:hover {
-  background: var(--accent-light);
-}
-
-/* ═══════════════════════════════════════════════
-   TOPBAR (form/results pages)
-═══════════════════════════════════════════════ */
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 28px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo-with-back {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* ═══════════════════════════════════════════════
-   ANIMATIONS
-═══════════════════════════════════════════════ */
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes bounce {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-6px); }
-}
-
-/* ═══════════════════════════════════════════════
-   SCROLLBAR
-═══════════════════════════════════════════════ */
-
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--page); }
+::-webkit-scrollbar-thumb { border: 2px solid var(--page); border-radius: 8px; background: var(--rule-strong); }

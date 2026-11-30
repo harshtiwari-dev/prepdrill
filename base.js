@@ -1,7 +1,3 @@
-/* ═══════════════════════════════════════════════
-   Intervia — base.js (loaded on every page)
-   Theme toggle + page-init dispatcher
-═══════════════════════════════════════════════ */
 
 const SETUP_KEY = "pp_setup";
 const RESULTS_KEY = "pp_results";

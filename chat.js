@@ -1,6 +1,3 @@
-/* ═══════════════════════════════════════════════
-   Intervia — chat.js (chat.html only)
-═══════════════════════════════════════════════ */
 
 const API_MODEL = "gemini-2.5-flash";
 const DEFAULT_QUESTION_COUNT = 5;
@@ -12,7 +9,7 @@ let state = {
   questionNum: 0, history: [], questions: [],
   userAnswers: [], feedbacks: [], sessionDone: false
 };
-let chatBody, userInput, sendBtn, charCount;
+let chatBody, userInput, sendBtn, charCount, inputError, progressSegments;
 let isCallCooldown = false;
 
 function initChatPage() {
@@ -35,20 +32,29 @@ function initChatPage() {
   userInput = document.getElementById("userInput");
   sendBtn = document.getElementById("sendBtn");
   charCount = document.getElementById("charCount");
+  inputError = document.getElementById("inputError");
+  progressSegments = document.getElementById("progressSegments");
 
   const chatTopic = document.getElementById("chatTopic");
   if (chatTopic) chatTopic.textContent = `${state.topic} • ${state.difficulty}`;
 
-  sendBtn.addEventListener("click", handleSend);
+  document.getElementById("answerForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    handleSend();
+  });
+
   userInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
   });
   userInput.addEventListener("input", () => {
-    const len = userInput.value.length;
-    charCount.textContent = len;
-    charCount.style.color = len >= 950 ? "var(--danger)" : len >= 800 ? "var(--warning)" : "";
+    updateCharacterCount();
+    if (userInput.value.trim()) {
+      userInput.removeAttribute("aria-invalid");
+      inputError.hidden = true;
+      inputError.textContent = "";
+    }
     userInput.style.height = "auto";
-    userInput.style.height = Math.min(userInput.scrollHeight, 120) + "px";
+    userInput.style.height = Math.min(userInput.scrollHeight, 132) + "px";
   });
 
   const chatBackBtn = document.getElementById("chatBackBtn");
@@ -64,9 +70,7 @@ function initChatPage() {
   updateProgress();
   setInputDisabled(true);
 
-  appendMessage("ai", `Hi ${state.userName}! I'm your AI interviewer today.
-    We'll cover <strong>${state.topic}</strong> at <strong>${state.difficulty}</strong> level —
-    ${state.questionCount} questions total. I'll give you feedback after each answer. Ready? Here comes Question 1!`);
+  appendMessage("ai", `Hi ${state.userName}. I'm your PrepDrill interviewer. We'll cover ${state.topic} at ${state.difficulty} level over ${state.questionCount} questions. I'll give you feedback after each answer. Here comes question 1.`);
 
   askNextQuestion();
 }
@@ -88,7 +92,7 @@ async function askNextQuestion(questionNum = state.questionNum + 1) {
     const question = response.trim();
     state.questions.push(question);
     state.history.push({ role: "assistant", content: question });
-    appendMessage("ai", question);
+    appendMessage("ai", question, { questionNum: state.questionNum });
     startCallCooldown();
   } catch (err) {
     removeTyping();
@@ -104,20 +108,21 @@ async function handleSend() {
 
   if (!answer || state.sessionDone) {
     if (!answer && !state.sessionDone) {
-      userInput.style.borderColor = "var(--danger)";
-      userInput.placeholder = "Please type an answer before sending...";
-      setTimeout(() => {
-        userInput.style.borderColor = "";
-        userInput.placeholder = "Type your answer...";
-      }, 1500);
+      userInput.setAttribute("aria-invalid", "true");
+      inputError.textContent = "Write an answer before sending.";
+      inputError.hidden = false;
+      userInput.focus();
     }
     return;
   }
 
-  appendMessage("user", escapeHtml(answer));
+  userInput.removeAttribute("aria-invalid");
+  inputError.hidden = true;
+  inputError.textContent = "";
+  appendMessage("user", answer, { questionNum: state.questionNum });
   state.userAnswers.push(answer);
   userInput.value = "";
-  charCount.textContent = "0";
+  updateCharacterCount();
   userInput.style.height = "auto";
   setInputDisabled(true);
   state.history.push({ role: "user", content: answer });
@@ -162,7 +167,7 @@ NEXT_QUESTION: [Question ${state.questionNum + 1} of ${state.questionCount} only
     });
 
     state.history.push({ role: "assistant", content: raw });
-    appendFeedbackBubble(parsed.score, parsed.text, parsed.correctAnswer);
+    appendFeedbackBubble(parsed.score, parsed.text, parsed.correctAnswer, state.questionNum);
 
     if (isLast) {
       state.sessionDone = true;
@@ -177,7 +182,7 @@ NEXT_QUESTION: [Question ${state.questionNum + 1} of ${state.questionCount} only
       state.questions.push(parsed.nextQuestion);
       state.history.push({ role: "assistant", content: parsed.nextQuestion });
       setTimeout(() => {
-        appendMessage("ai", parsed.nextQuestion);
+        appendMessage("ai", parsed.nextQuestion, { questionNum: state.questionNum });
         startCallCooldown();
       }, 800);
     } else {
@@ -264,39 +269,46 @@ Rules:
 }
 
 function parseFeedback(raw) {
-  const scoreMatch = raw.match(/\*{0,2}SCORE\*{0,2}\s*:\s*(\d+)/i);
-  const feedMatch = raw.match(/\*{0,2}FEEDBACK\*{0,2}\s*:\s*([\s\S]+?)(?=\*{0,2}(?:CORRECT[_\s-]*ANSWER|NEXT[_\s-]*QUESTION)\*{0,2}\s*:|$)/i);
-  const correctMatch = raw.match(/\*{0,2}CORRECT[_\s-]*ANSWER\*{0,2}\s*:\s*([\s\S]+?)(?=\*{0,2}NEXT[_\s-]*QUESTION\*{0,2}\s*:|$)/i);
-  const nextQMatch = raw.match(/\*{0,2}NEXT[_\s-]*QUESTION\*{0,2}\s*:\s*([\s\S]+)/i);
+  const source = String(raw ?? "");
+  const scoreMatch = source.match(/\*{0,2}SCORE\*{0,2}\s*:\s*(\d+)/i);
+  const feedMatch = source.match(/\*{0,2}FEEDBACK\*{0,2}\s*:\s*([\s\S]+?)(?=\*{0,2}(?:CORRECT[_\s-]*ANSWER|NEXT[_\s-]*QUESTION)\*{0,2}\s*:|$)/i);
+  const correctMatch = source.match(/\*{0,2}CORRECT[_\s-]*ANSWER\*{0,2}\s*:\s*([\s\S]+?)(?=\*{0,2}NEXT[_\s-]*QUESTION\*{0,2}\s*:|$)/i);
+  const nextQMatch = source.match(/\*{0,2}NEXT[_\s-]*QUESTION\*{0,2}\s*:\s*([\s\S]+)/i);
   const parsedOk = Boolean(scoreMatch && feedMatch);
 
   return {
     score: Math.min(10, Math.max(1, scoreMatch ? parseInt(scoreMatch[1]) : 5)),
-    text: feedMatch ? feedMatch[1].trim() : "Couldn't parse detailed feedback for this answer — here's the raw response:\n\n" + raw.trim(),
+    text: feedMatch ? feedMatch[1].trim() : "Couldn't parse detailed feedback for this answer. The response was:\n\n" + source.trim(),
     correctAnswer: correctMatch ? correctMatch[1].trim() : "",
     nextQuestion: nextQMatch ? nextQMatch[1].trim() : "",
     parsedOk
   };
 }
 
-function appendMessage(role, html) {
+function appendMessage(role, text, { questionNum = null } = {}) {
   const placeholder = chatBody.querySelector(".chat-empty-state");
   if (placeholder) placeholder.remove();
 
-  const row = document.createElement("div");
-  row.className = `msg-row ${role}`;
+  const row = document.createElement("article");
+  row.className = `message-row ${role === "user" ? "user" : "interviewer"}`;
 
-  if (role === "ai") {
-    const av = document.createElement("div");
-    av.className = "msg-avatar";
-    av.textContent = "AI";
-    row.appendChild(av);
+  const meta = document.createElement("div");
+  meta.className = "message-meta";
+  const speaker = document.createElement("span");
+  speaker.className = "message-speaker";
+  speaker.textContent = role === "user" ? "You" : "Interviewer";
+  meta.appendChild(speaker);
+  if (questionNum !== null) {
+    const context = document.createElement("span");
+    context.className = "message-context";
+    context.textContent = `Question ${questionNum}`;
+    meta.appendChild(context);
   }
 
-  const bubble = document.createElement("div");
-  bubble.className = "msg-bubble";
-  bubble.innerHTML = html;
-  row.appendChild(bubble);
+  const content = document.createElement("div");
+  content.className = "message-content";
+  content.textContent = String(text ?? "");
+  row.append(meta, content);
   chatBody.appendChild(row);
   scrollBottom();
 }
@@ -305,17 +317,19 @@ function appendErrorWithRetry(message, retryFn) {
   const placeholder = chatBody.querySelector(".chat-empty-state");
   if (placeholder) placeholder.remove();
 
-  const row = document.createElement("div");
-  row.className = "msg-row ai";
+  const row = document.createElement("article");
+  row.className = "error-entry";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "Interview request error");
 
-  const av = document.createElement("div");
-  av.className = "msg-avatar";
-  av.textContent = "AI";
-  row.appendChild(av);
+  const title = document.createElement("h2");
+  title.className = "error-title";
+  title.setAttribute("role", "alert");
+  title.textContent = "The interview couldn't continue.";
 
-  const bubble = document.createElement("div");
-  bubble.className = "msg-bubble error-bubble";
-  bubble.textContent = message;
+  const copy = document.createElement("p");
+  copy.className = "error-copy";
+  copy.textContent = String(message ?? "Please try again.");
 
   const retryBtn = document.createElement("button");
   retryBtn.type = "button";
@@ -323,42 +337,47 @@ function appendErrorWithRetry(message, retryFn) {
   retryBtn.textContent = "Retry";
   retryBtn.addEventListener("click", () => { row.remove(); retryFn(); }, { once: true });
 
-  bubble.appendChild(document.createElement("br"));
-  bubble.appendChild(retryBtn);
-  row.appendChild(bubble);
+  row.append(title, copy, retryBtn);
   chatBody.appendChild(row);
   scrollBottom();
 }
 
-function appendFeedbackBubble(score, text, correctAnswer) {
+function appendFeedbackBubble(score, text, correctAnswer, questionNum) {
   const placeholder = chatBody.querySelector(".chat-empty-state");
   if (placeholder) placeholder.remove();
 
-  const row = document.createElement("div");
-  row.className = "msg-row ai";
-
-  const av = document.createElement("div");
-  av.className = "msg-avatar";
-  av.textContent = "AI";
-  row.appendChild(av);
-
-  const bubble = document.createElement("div");
-  bubble.className = "feedback-bubble";
-
+  const row = document.createElement("article");
   const label = score >= 7 ? "Good answer" : score >= 4 ? "Partial answer" : "Needs work";
-  const answerTextClass = correctAnswer ? "fb-answer-text" : "fb-answer-text no-model-answer";
+  row.className = `feedback-entry ${score >= 7 ? "is-good" : score >= 4 ? "is-partial" : "is-weak"}`;
+  row.setAttribute("aria-label", `Feedback for question ${questionNum}`);
 
-  bubble.innerHTML = `
-    <div class="fb-label">${label} (${score}/10)</div>
-    <div class="${answerTextClass}">${text}</div>
-    ${correctAnswer ? `
-      <div class="fb-model-answer">
-        <div class="fb-label">Model answer</div>
-        <div class="fb-model-answer-text">${correctAnswer}</div>
-      </div>` : ""}
-  `;
+  const header = document.createElement("div");
+  header.className = "feedback-header";
+  const title = document.createElement("h2");
+  title.className = "feedback-title";
+  title.textContent = `Question ${questionNum} feedback`;
+  const scoreLabel = document.createElement("span");
+  scoreLabel.className = "feedback-score";
+  scoreLabel.textContent = `${score} / 10`;
+  header.append(title, scoreLabel);
 
-  row.appendChild(bubble);
+  const verdict = document.createElement("p");
+  verdict.className = "feedback-verdict";
+  verdict.textContent = label;
+
+  const feedbackCopy = document.createElement("p");
+  feedbackCopy.className = "feedback-copy";
+  feedbackCopy.textContent = String(text ?? "No written feedback was returned for this answer.");
+
+  const modelAnswer = document.createElement("section");
+  modelAnswer.className = "model-answer";
+  const modelHeading = document.createElement("h3");
+  modelHeading.textContent = "Model answer";
+  const modelCopy = document.createElement("p");
+  modelCopy.textContent = String(correctAnswer || "A model answer was not included in this response.");
+  modelAnswer.append(modelHeading, modelCopy);
+
+  row.append(header, verdict, feedbackCopy, modelAnswer);
   chatBody.appendChild(row);
   scrollBottom();
 }
@@ -367,19 +386,33 @@ function showTyping() {
   const placeholder = chatBody.querySelector(".chat-empty-state");
   if (placeholder) placeholder.remove();
 
-  const row = document.createElement("div");
-  row.className = "msg-row ai";
+  const row = document.createElement("article");
+  row.className = "message-row interviewer typing-message";
   row.id = "typingRow";
 
-  const av = document.createElement("div");
-  av.className = "msg-avatar";
-  av.textContent = "AI";
-  row.appendChild(av);
+  const meta = document.createElement("div");
+  meta.className = "message-meta";
+  const speaker = document.createElement("span");
+  speaker.className = "message-speaker";
+  speaker.textContent = "Interviewer";
+  meta.appendChild(speaker);
 
-  const bubble = document.createElement("div");
-  bubble.className = "msg-bubble";
-  bubble.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
-  row.appendChild(bubble);
+  const content = document.createElement("div");
+  content.className = "message-content";
+  const indicator = document.createElement("div");
+  indicator.className = "typing-indicator";
+  indicator.setAttribute("role", "status");
+  const statusText = document.createElement("span");
+  statusText.className = "visually-hidden";
+  statusText.textContent = "Interviewer is preparing a response";
+  indicator.appendChild(statusText);
+  for (let i = 0; i < 3; i++) {
+    const dot = document.createElement("span");
+    dot.setAttribute("aria-hidden", "true");
+    indicator.appendChild(dot);
+  }
+  content.appendChild(indicator);
+  row.append(meta, content);
   chatBody.appendChild(row);
   scrollBottom();
 }
@@ -414,13 +447,29 @@ function scrollBottom() {
 function updateProgress() {
   const q = Math.min(state.questionNum, state.questionCount);
   const progressText = document.getElementById("progressText");
-  const progressFill = document.getElementById("progressFill");
-  if (progressText) progressText.textContent = `Question ${q} of ${state.questionCount}`;
-  if (progressFill) progressFill.style.width = `${(q / state.questionCount) * 100}%`;
+  if (progressText) {
+    progressText.textContent = q > 0
+      ? `Question ${q} of ${state.questionCount}`
+      : `Preparing ${state.questionCount}-question interview`;
+  }
+
+  if (progressSegments) {
+    progressSegments.replaceChildren();
+    progressSegments.style.gridTemplateColumns = `repeat(${state.questionCount}, minmax(0, 1fr))`;
+    for (let index = 1; index <= state.questionCount; index++) {
+      const segment = document.createElement("span");
+      segment.className = "progress-segment";
+      if (index < q) segment.classList.add("is-complete");
+      if (index === q) segment.classList.add("is-current");
+      progressSegments.appendChild(segment);
+    }
+  }
 }
 
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
+function updateCharacterCount() {
+  if (!userInput || !charCount) return;
+  const length = userInput.value.length;
+  charCount.textContent = `${length} / 1000`;
+  charCount.classList.toggle("is-warning", length >= 800 && length < 950);
+  charCount.classList.toggle("is-danger", length >= 950);
 }

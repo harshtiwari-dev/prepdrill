@@ -1,0 +1,10 @@
+.agents/
+.claude/
+.codex/
+.impeccable/
+memory.md
+PRODUCT.md
+DESIGN.md
+*.docx
+*.pptx
+*-preview.html

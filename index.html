@@ -4,295 +4,171 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Intervia — AI Mock Interview Platform. Practice, perform and improve with your AI interviewer.">
-  <title>Intervia — AI Mock Interview Platform</title>
-
-  <link rel="icon" type="image/png" href="intervia-logo.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta name="description" content="PrepDrill helps Indian engineering students practice campus placement interviews with configurable mock interviews, per-answer feedback, and model answers.">
+  <meta name="theme-color" content="#f2f0eb">
+  <title>PrepDrill — Campus placement interview practice</title>
+  <link rel="icon" type="image/svg+xml" href="assets/prepdrill-mark.svg">
 
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="home.css">
 </head>
 
-<body>
-
+<body class="prepdrill-home">
   <section id="homeScreen" class="screen active">
-
-    <!-- NAVBAR -->
-    <nav class="navbar">
-
-      <a href="index.html" class="nav-brand">
-        <img src="intervia-logo.png" alt="Intervia" class="nav-logo">
-        <span class="nav-brand-text">Intervia</span>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="nav-brand" aria-label="PrepDrill home">
+        <img class="brand-symbol" src="assets/prepdrill-mark.svg" alt="">
+        <span class="nav-brand-text">PrepDrill</span>
       </a>
 
       <div class="nav-links">
         <a href="#home" class="nav-link">Home</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#how-it-works" class="nav-link">How it works</a>
-        <a href="#features" class="nav-link">Features</a>
+        <a href="#topics" class="nav-link">Topics</a>
+        <a href="#features" class="nav-link">What you get</a>
         <a href="#tech-stack" class="nav-link">Tech stack</a>
       </div>
 
       <div class="nav-actions">
-        <button class="theme-btn" type="button" aria-label="Toggle theme">
-          <i class="fa-solid fa-moon"></i>
+        <button class="theme-btn" type="button" aria-label="Switch theme">
+          <span class="theme-label">Theme</span>
         </button>
-
-        <a href="form.html" class="nav-cta">
-          Get Started
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        <a href="form.html" class="nav-cta">Get started</a>
       </div>
-
     </nav>
 
-
-    <!-- HOME CONTENT -->
     <main class="home-main">
-
-      <!-- HERO -->
-      <section id="home" class="hero-grid">
-
-        <div class="hero-text">
-
-          <div class="hero-brand">
-            <div class="hero-logo-wrap">
-              <img src="intervia-logo.png" alt="Intervia AI Logo" class="hero-logo">
-            </div>
-
-            <div class="hero-brand-name">Intervia</div>
-            <div class="hero-platform">AI MOCK INTERVIEW PLATFORM</div>
-            <div class="hero-divider"></div>
-
-            <div class="hero-tagline">
-              Practice
-              <span>•</span>
-              Perform
-              <span>•</span>
-              Improve
-            </div>
-
-            <div class="hero-subtagline">
-              Your AI Interviewer. Your Growth Partner.
-            </div>
-          </div>
-
-          <div class="hero-badge">
-            <i class="fa-solid fa-sparkles"></i>
-            AI-Powered
-            <span>•</span>
-            Free
-            <span>•</span>
-            No Sign-up
-          </div>
-
-          <h1 class="hero-title">
-            Crack your interview
-            <span class="accent">before the real one.</span>
-          </h1>
-
+      <section id="home" class="hero-grid" aria-labelledby="hero-title">
+        <div id="about" class="hero-copy">
+          <h1 id="hero-title" class="hero-title">Practice before placement day.</h1>
           <p class="hero-sub">
-            Practice technical interviews with an AI interviewer
-            built for campus placements. Answer
-            <strong>5 or 6 interview questions</strong> and get instant,
-            honest feedback on every response — no scheduling,
-            no judgment, just reps.
+            Run a short mock interview for technical, HR, or aptitude rounds. Choose a topic and difficulty, answer 5 or 6 questions, and get feedback with a model answer after every response.
           </p>
 
-          <a href="form.html" class="start-btn home-cta">
-            Get Started
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-
-        </div>
-
-
-        <!-- RIGHT — INTERVIEW PREVIEW -->
-        <div class="hero-visual">
-
-          <div class="preview-card">
-
-            <div class="preview-header">
-              <div class="preview-header-dot"></div>
-              <span>AI Interviewer</span>
-              <span class="preview-question-count">1 / 5–6</span>
-            </div>
-
-            <div class="preview-row">
-              <div class="preview-avatar">AI</div>
-              <div class="preview-bubble">
-                What's the difference between
-                abstraction and encapsulation?
-              </div>
-            </div>
-
-            <div class="preview-row user">
-              <div class="preview-bubble user">
-                Abstraction focuses on hiding
-                implementation details, while
-                encapsulation bundles data and
-                methods together.
-              </div>
-            </div>
-
-            <div class="preview-feedback">
-              <div class="preview-fb-label">
-                <i class="fa-solid fa-circle-check"></i>
-                Good Answer • 8/10
-              </div>
-              <div class="preview-fb-text">
-                Solid distinction. Add a real-world
-                example to make your explanation
-                stronger.
-              </div>
-            </div>
-
+          <div class="hero-actions">
+            <a href="form.html" class="primary-action">Set up an interview</a>
+            <a href="#how-it-works" class="quiet-link">See how it works</a>
           </div>
 
+          <p class="key-note">You provide a Gemini API key. PrepDrill keeps it in this browser tab’s session storage.</p>
         </div>
 
+        <aside class="practice-summary" aria-labelledby="summary-title">
+            <h2 id="summary-title" class="summary-title">What you’ll choose</h2>
+          <dl class="summary-list">
+            <div class="summary-row">
+              <dt>Length</dt>
+              <dd>5 or 6 questions</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Practice areas</dt>
+              <dd>8 topics</dd>
+            </div>
+            <div class="summary-row">
+              <dt>Difficulty</dt>
+              <dd>Easy, medium, or hard</dd>
+            </div>
+            <div class="summary-row">
+              <dt>After each answer</dt>
+              <dd>Feedback + model answer</dd>
+            </div>
+          </dl>
+          <a href="form.html" class="summary-link">Choose your session</a>
+        </aside>
       </section>
 
-
-      <!-- ABOUT -->
-      <section id="about" class="home-section">
-        <h2 class="home-section-title">What is Intervia?</h2>
-
-        <p class="home-about">
-          Intervia is an AI-powered mock interview platform
-          designed to help students prepare for technical
-          interviews and campus placements. Instead of waiting
-          for an actual interview, you can practice anytime,
-            answer five or six realistic questions, and receive
-          immediate feedback on your performance.
-        </p>
-      </section>
-
-
-      <!-- HOW IT WORKS -->
-      <section id="how-it-works" class="home-section">
-        <h2 class="home-section-title">How it works</h2>
-
-        <div class="steps-grid">
-
-          <article class="step-card">
-            <div class="step-num">01</div>
-            <div class="step-title">Choose your topic</div>
-            <div class="step-desc">Select the interview topic you want to practice.</div>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">02</div>
-            <div class="step-title">Face the interviewer</div>
-            <div class="step-desc">The AI interviewer asks five or six interview questions.</div>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">03</div>
-            <div class="step-title">Answer naturally</div>
-            <div class="step-desc">Respond to each question just like a real interview.</div>
-          </article>
-
-          <article class="step-card">
-            <div class="step-num">04</div>
-            <div class="step-title">Get feedback</div>
-            <div class="step-desc">Review your score, feedback, and model answers.</div>
-          </article>
-
-        </div>
-      </section>
-
-
-      <!-- FEATURES -->
-      <section id="features" class="home-section">
-        <h2 class="home-section-title">Built for better interviews</h2>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
-            <div class="feature-title">AI Interviewer</div>
-            <div class="feature-desc">Practice with an AI interviewer that evaluates your responses.</div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
-            <div class="feature-title">Instant Feedback</div>
-            <div class="feature-desc">Receive immediate feedback after every answer.</div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
-            <div class="feature-title">Performance Score</div>
-            <div class="feature-desc">Understand how well you performed across the interview.</div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
-            <div class="feature-title">Technical Topics</div>
-            <div class="feature-desc">Practice questions across common technical subjects.</div>
-          </article>
-
-        </div>
-      </section>
-
-
-      <!-- TECH STACK -->
-      <section id="tech-stack" class="home-section">
-        <h2 class="home-section-title">Tech stack</h2>
-
-        <div class="tech-badges">
-          <span class="tech-badge">HTML</span>
-          <span class="tech-badge">CSS</span>
-          <span class="tech-badge">JavaScript</span>
-          <span class="tech-badge">AI / LLM</span>
-          <span class="tech-badge">REST API</span>
-        </div>
-      </section>
-
-
-      <!-- FINAL CTA -->
-      <section class="home-final-cta">
-        <div class="final-cta-content">
-          <div class="final-cta-title">Ready to practice?</div>
-          <div class="final-cta-sub">Practice. Perform. Improve.</div>
+      <section id="how-it-works" class="home-section process-section" aria-labelledby="process-title">
+        <div class="section-heading">
+          <h2 id="process-title" class="home-section-title">What happens in a session</h2>
+          <p>Choose your setup, answer each question, then review your results.</p>
         </div>
 
-        <a href="form.html" class="start-btn home-cta final-cta-button">
-          Get Started
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        <ol class="process-list">
+          <li class="process-step">
+            <span class="step-index">01</span>
+            <h3>Set your session</h3>
+            <p>Choose a topic, difficulty, and interview length.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-index">02</span>
+            <h3>Answer each question</h3>
+            <p>Work through five or six questions at your own pace.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-index">03</span>
+            <h3>Review the feedback</h3>
+            <p>See a score, feedback, and a model answer after each response.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-index">04</span>
+            <h3>See your results</h3>
+            <p>Finish with an overall score and areas to improve.</p>
+          </li>
+        </ol>
       </section>
 
+      <section id="topics" class="home-section topics-section" aria-labelledby="topics-title">
+        <div class="topics-intro">
+          <h2 id="topics-title" class="home-section-title">Practice the round you’re preparing for.</h2>
+          <p>Choose from technical subjects, HR, and aptitude. Set the difficulty for each session.</p>
+        </div>
+        <ul class="topic-list" aria-label="Available interview topics">
+          <li>Java</li>
+          <li>DSA</li>
+          <li>DBMS</li>
+          <li>Computer Networks</li>
+          <li>OOP</li>
+          <li>Operating Systems</li>
+          <li>HR Round</li>
+          <li>Aptitude</li>
+        </ul>
+      </section>
 
-      <!-- FOOTER -->
+      <section id="features" class="home-section feature-section" aria-labelledby="features-title">
+        <div class="section-heading">
+          <h2 id="features-title" class="home-section-title">After each answer</h2>
+          <p>There’s no account. You’ll need a Gemini API key, kept in this tab’s sessionStorage.</p>
+        </div>
+
+        <dl class="feature-list">
+          <div class="feature-row">
+            <dt>Immediate response</dt>
+            <dd>Get feedback after every answer, while the question is still fresh.</dd>
+          </div>
+          <div class="feature-row">
+            <dt>Model answers</dt>
+            <dd>Compare your response with a model answer for the same question.</dd>
+          </div>
+          <div class="feature-row">
+            <dt>Session review</dt>
+            <dd>Review your overall score and suggestions after the interview.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="home-final-cta" aria-labelledby="final-cta-title">
+        <div>
+          <h2 id="final-cta-title">Ready for a practice round?</h2>
+          <p>Set your topic, choose a difficulty, and begin.</p>
+        </div>
+        <a href="form.html" class="primary-action final-cta-button">Set up an interview</a>
+      </section>
+
       <footer class="home-footer">
-
-        <div class="footer-left">
-          <div class="footer-brand">Intervia</div>
-          <div class="footer-copy">AI Mock Interview Platform</div>
-          <div class="footer-copy">© 2026 Intervia. All rights reserved.</div>
+        <div class="footer-branding">
+          <span class="footer-brand"><img class="brand-symbol" src="assets/prepdrill-mark.svg" alt="">PrepDrill</span>
+          <span class="footer-copy">Campus placement interview practice</span>
         </div>
-
-        <div class="footer-links">
-          <a href="#home" class="footer-link">Home</a>
-          <a href="#about" class="footer-link">About</a>
-          <a href="#features" class="footer-link">Features</a>
-        </div>
-
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#features">What you get</a>
+        </nav>
+        <p id="tech-stack" class="footer-stack">HTML · CSS · JavaScript · Google Gemini</p>
       </footer>
-
     </main>
-
   </section>
 
   <script src="base.js"></script>
