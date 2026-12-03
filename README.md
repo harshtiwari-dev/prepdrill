@@ -16,7 +16,6 @@ The Gemini API key is held in the browser tab’s `sessionStorage` for the sessi
 - `index.html`, `form.html`, `chat.html`, `results.html` — app pages
 - `base.css`, `home.css`, `form.css`, `chat.css`, `results.css` — styles
 - `base.js`, `form.js`, `chat.js`, `results.js` — browser behavior
-- `DESIGN.md` — design system
-- `PRODUCT.md` — product facts and constraints
+
 
 The app calls Google Gemini (`gemini-2.5-flash`) directly from the browser. It has no backend or account system.
